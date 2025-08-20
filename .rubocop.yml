@@ -1,0 +1,70 @@
+inherit_from: .rubocop_todo.yml
+
+require:
+  - rubocop-rails
+  - rubocop-rspec
+  - rubocop-performance
+
+AllCops:
+  TargetRubyVersion: 3.1.4
+  TargetRailsVersion: 7.0.3
+  NewCops: enable
+  Exclude:
+    - "bin/**/*"
+    - "vendor/**/*"
+    - "public/**/*"
+    - "node_modules/**/*"
+    - "spec/swagger_helper.rb"
+
+Bundler:
+  Enabled: true
+Bundler/GemVersion:
+  Enabled: true
+
+Layout/LineLength:
+  Max: 120
+  AllowedPatterns:
+    - \A *#
+Layout/SpaceInsideHashLiteralBraces:
+  Enabled: true
+Lint/MissingSuper:
+  Enabled: false
+Rails/ThreeStateBooleanColumn:
+  Exclude:
+    - 'db/**/*'
+RSpec/MultipleMemoizedHelpers:
+  Enabled: false
+RSpec/MultipleExpectations:
+  Enabled: false
+RSpec/NamedSubject:
+  Enabled: false
+RSpec/ExampleLength:
+  Max: 15
+Metrics/MethodLength:
+  CountAsOne:
+    - hash
+    - array
+    - method_call
+    - heredoc
+  AllowedPatterns:
+    - \Avalidate[a-z_]+_params\Z
+
+Metrics/AbcSize:
+  Max: 20
+
+Naming/MethodParameterName:
+  Enabled: false
+Style/BlockDelimiters:
+  Enabled: false
+Style/Documentation:
+  Enabled: false
+Style/ClassAndModuleChildren:
+  Enabled: false
+Style/HashSyntax:
+  EnforcedShorthandSyntax: either
+Style/MultilineBlockChain:
+  Enabled: false
+RSpec/IndexedLet:
+  Enabled: false
+RSpec/NestedGroups:
+  Max: 4

@@ -1,0 +1,41 @@
+<div class='container text-center'>
+  <div class="row">
+    <% @data.each do |d| %>
+      <%= tag.div(class: 'card', style: 'width: 16rem;') do %>
+        <%= image_tag(d.cover_image, class: 'card-img-top', alt: 'card image', size: '250x250') %>
+        <%= tag.div class: 'card-body' do %>
+          <%= tag.h5 d.title, class: 'card-title' %>
+          <%= tag.p "#{d.year}, #{d.label.first}", class: 'card-text' %>
+          <%= tag.a 'Show release', class: 'btn btn-primary', data: {href: "#{audio_processing_show_release_url}?uri=#{d.uri}"}%>
+          <%= link_to "Click Me", "#", data: { href: "#{audio_processing_show_release_url}?uri=#{d.uri}" }, class: "custom-link" %>
+        <% end %> 
+      <% end %>
+      
+    <% end %>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.custom-link').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault(); // Prevent default link behavior
+        const url = link.getAttribute('data-href'); // Get the URL from data-href
+        window.location.href = url; // Navigate to the URL
+      });
+    });
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.btn-primary[data-href]').forEach(link => {
+      link.addEventListener('click', event => {
+        const url = link.getAttribute('data-href'); // Fetch the data-href value
+        if (url) {
+          window.location.href = url; // Navigate to the URL
+        }
+      });
+    });
+  });
+
+
+</script>
